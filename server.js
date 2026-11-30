@@ -1,5 +1,5 @@
 import express from 'express';
-import cors from 'cors';
+import { browserGuard, parseList } from './lib/browser-guard.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -77,7 +77,12 @@ const store = await loadStore(config);
 const authenticate = await loadAuthHook();
 
 const app = express();
-app.use(cors());
+// Same-origin only: no wildcard CORS, no cross-site writes, optional Host allowlist against DNS
+// rebinding (lib/browser-guard.js). SCOUT_CORS_ORIGINS and SCOUT_ALLOWED_HOSTS, comma-separated.
+app.use(browserGuard({
+  corsOrigins: parseList(process.env.SCOUT_CORS_ORIGINS),
+  allowedHosts: parseList(process.env.SCOUT_ALLOWED_HOSTS),
+}));
 app.use(express.json());
 
 if (authenticate) {
