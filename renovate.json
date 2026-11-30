@@ -3,7 +3,6 @@
   "extends": ["config:best-practices"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
-  "dependencyDashboard": true,
   "schedule": ["before 7am on monday"],
   "timezone": "Europe/Berlin",
   "prConcurrentLimit": 5,
